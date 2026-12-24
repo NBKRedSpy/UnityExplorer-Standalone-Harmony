@@ -133,6 +133,17 @@ Remove-Item $Path/mcs.dll
 Remove-Item $Path/../UnityExplorer.Standalone.Mono.zip -ErrorAction SilentlyContinue
 7z a $Path/../UnityExplorer.Standalone.Mono.zip .\$Path\*
 
+# ----------- Standalone Mono Unity 6 -----------
+dotnet build src/UnityExplorer.sln -c Release_STANDALONE_Mono_Unity6
+$Path = "Release/UnityExplorer.Standalone.Mono.Unity6"
+# ILRepack
+lib/ILRepack.exe /target:library /lib:$Path /internalize /out:$Path/UnityExplorer.Standalone.Mono.Unity6.dll $Path/UnityExplorer.Standalone.Mono.Unity6.dll $Path/mcs.dll $Path/Tomlet.dll
+# (cleanup and move files)
+Remove-Item $Path/Tomlet.dll
+Remove-Item $Path/mcs.dll
+Remove-Item $Path/../UnityExplorer.Standalone.Mono.Unity6.zip -ErrorAction SilentlyContinue
+7z a $Path/../UnityExplorer.Standalone.Mono.Unity6.zip .\$Path\*
+
 # # ----------- Standalone IL2CPP -----------
 # dotnet build src/UnityExplorer.sln -c Release_STANDALONE_Cpp
 # $Path = "Release/UnityExplorer.Standalone.IL2CPP"

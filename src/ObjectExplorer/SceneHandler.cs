@@ -38,7 +38,7 @@ namespace UnityExplorer.ObjectExplorer
         internal static int DefaultSceneCount => 1 + (DontDestroyExists ? 1 : 0);
 
         /// <summary>Whether or not we are currently inspecting the "HideAndDontSave" asset scene.</summary>
-        public static bool InspectingAssetScene => SelectedScene.HasValue && SelectedScene.Value.handle == -1;
+        public static bool InspectingAssetScene => SelectedScene.HasValue && IsAssetScene(SelectedScene.Value);
 
         /// <summary>Whether or not we successfuly retrieved the names of the scenes in the build settings.</summary>
         public static bool WasAbleToGetScenesInBuild { get; private set; }
@@ -46,10 +46,24 @@ namespace UnityExplorer.ObjectExplorer
         /// <summary>Whether or not the "DontDestroyOnLoad" scene exists in this game.</summary>
         public static bool DontDestroyExists { get; private set; }
 
+#if UNITY_6000_6
+        private static Scene dontDestroyScene;
+        internal static bool IsDontDestroyScene(Scene scene) => DontDestroyExists && scene == dontDestroyScene;
+        internal static bool IsAssetScene(Scene scene) => !scene.IsValid();
+#else
+        internal static bool IsDontDestroyScene(Scene scene) => DontDestroyExists && scene.handle == -12;
+        internal static bool IsAssetScene(Scene scene) => scene.handle == -1;
+#endif
+
         internal static void Init()
         {
             // Check if the game has "DontDestroyOnLoad"
+#if UNITY_6000_6
+            dontDestroyScene = ExplorerBehaviour.Instance.gameObject.scene;
+            DontDestroyExists = dontDestroyScene.IsValid() && dontDestroyScene.name == "DontDestroyOnLoad";
+#else
             DontDestroyExists = Scene.GetNameInternal(-12) == "DontDestroyOnLoad";
+#endif
 
             // Try to get all scenes in the build settings. This may not work.
             try
@@ -80,8 +94,7 @@ namespace UnityExplorer.ObjectExplorer
             // Inspected scene will exist if it's DontDestroyOnLoad or HideAndDontSave
             bool inspectedExists =
                 SelectedScene.HasValue
-                && ((DontDestroyExists && SelectedScene.Value.handle == -12)
-                    || SelectedScene.Value.handle == -1);
+                && (IsDontDestroyScene(SelectedScene.Value) || IsAssetScene(SelectedScene.Value));
 
             LoadedScenes.Clear();
 
@@ -99,8 +112,13 @@ namespace UnityExplorer.ObjectExplorer
             }
 
             if (DontDestroyExists)
+#if UNITY_6000_6
+                LoadedScenes.Add(dontDestroyScene);
+            LoadedScenes.Add(default);
+#else
                 LoadedScenes.Add(new Scene { m_Handle = -12 });
             LoadedScenes.Add(new Scene { m_Handle = -1 });
+#endif
 
             // Default to first scene if none selected or previous selection no longer exists.
             if (!inspectedExists)

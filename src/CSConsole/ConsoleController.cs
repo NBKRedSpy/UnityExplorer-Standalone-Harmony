@@ -408,9 +408,14 @@ namespace UnityExplorer.CSConsole
             // Determine the current and next line
             UILineInfo thisline = default;
             UILineInfo? nextLine = null;
-            for (int i = 0; i < Input.Component.cachedInputTextGenerator.lineCount; i++)
+#if UNITY_6000_6
+            TextGenerator generator = UnityExplorer.Runtime.Unity6Compatibility.GetInputTextGenerator(Input.Component);
+#else
+            TextGenerator generator = Input.Component.cachedInputTextGenerator;
+#endif
+            for (int i = 0; i < generator.lineCount; i++)
             {
-                UILineInfo line = Input.Component.cachedInputTextGenerator.lines[i];
+                UILineInfo line = generator.lines[i];
 
                 if (line.startCharIdx > LastCaretPosition)
                 {

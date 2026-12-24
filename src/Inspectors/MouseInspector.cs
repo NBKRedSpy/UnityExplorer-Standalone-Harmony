@@ -100,8 +100,12 @@ namespace UnityExplorer.Inspectors
             UIManager.UiBase.Panels.PanelHolder.SetActive(true);
 
             Dropdown drop = InspectorPanel.Instance.MouseInspectDropdown;
+#if UNITY_6000_6
+            drop.Hide();
+#else
             if (drop.transform.Find("Dropdown List") is Transform list)
                 drop.DestroyDropdownList(list.gameObject);
+#endif
 
             UIRoot.SetActive(false);
         }

@@ -57,7 +57,11 @@ namespace UnityExplorer.UI.Widgets
             UIRoot.SetActive(true);
 
             nameInput.Text = unityObject.name;
+#if UNITY_6000_6
+            instanceIdInput.Text = unityObject.GetEntityId().ToString();
+#else
             instanceIdInput.Text = unityObject.GetInstanceID().ToString();
+#endif
 
             if (typeof(Component).IsAssignableFrom(targetType))
             {

@@ -3,7 +3,7 @@
 This is a fork of [sinai-dev/UnityExplorer](https://github.com/sinai-dev/UnityExplorer)
 This version uses the regular version of Harmony https://github.com/pardeike/Harmony and was created to support games which do not use HarmonyX.
 
-The only build configuration supported is Release_STANDALONE_Mono.
+The only build configuration supported is Release_STANDALONE_Mono and Release_STANDALONE_Mono_Unity6.
 
 <p align="center">
   <img align="center" src="img/icon.png">

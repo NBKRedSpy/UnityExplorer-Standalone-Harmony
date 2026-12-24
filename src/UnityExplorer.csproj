@@ -11,7 +11,7 @@
 		<DebugType>none</DebugType>
 		<RootNamespace>UnityExplorer</RootNamespace>
 		<LangVersion>10.0</LangVersion>
-		<Configurations>BIE_Cpp;BIE_Cpp_CoreCLR;BIE5_Mono;BIE6_Mono;ML_Cpp_net6;ML_Cpp_net472;ML_Mono;STANDALONE_Mono;STANDALONE_Cpp</Configurations>
+		<Configurations>BIE_Cpp;BIE_Cpp_CoreCLR;BIE5_Mono;BIE6_Mono;ML_Cpp_net6;ML_Cpp_net472;ML_Mono;STANDALONE_Mono;STANDALONE_Mono_Unity6;STANDALONE_Cpp</Configurations>
 	</PropertyGroup>
 	<!-- ~~~~~ CONFIGURATIONS ~~~~~ -->
 	<!-- ML IL2CPP net6 -->
@@ -70,6 +70,12 @@
 		<DefineConstants>MONO,STANDALONE</DefineConstants>
 		<AssemblyName>UnityExplorer.STANDALONE.Mono</AssemblyName>
 	</PropertyGroup>
+	<PropertyGroup Condition="'$(Configuration)'=='STANDALONE_Mono_Unity6'">
+		<TargetFramework>netstandard2.1</TargetFramework>
+		<OutputPath>..\Release\UnityExplorer.Standalone.Mono.Unity6\</OutputPath>
+		<AssemblyName>UnityExplorer.STANDALONE.Mono.Unity6</AssemblyName>
+		<DefineConstants>MONO,STANDALONE,UNITY_6000_6</DefineConstants>
+	</PropertyGroup>
 	<!-- STANDALONE Il2Cpp -->
 	<PropertyGroup Condition="'$(Configuration)'=='STANDALONE_Cpp'">
 		<TargetFramework>net472</TargetFramework>
@@ -80,7 +86,9 @@
 
 	<!-- ~~~~~ NUGET ~~~~~ -->
 	<ItemGroup>
-		<PackageReference Include="Lib.Harmony" Version="2.3.6" />
+		<PackageReference Include="Lib.Harmony" Version="2.3.6">
+			<ExcludeAssets>runtime</ExcludeAssets>
+		</PackageReference>
 		<PackageReference Include="Samboy063.Tomlet" Version="3.1.3" />
 	</ItemGroup>
 	<!-- il2cpp nuget -->
@@ -94,7 +102,7 @@
 		<PackageReference Include="UniverseLib.IL2CPP.Interop" Version="1.5.1" />
 	</ItemGroup>
 	<!-- mono nuget -->
-	<ItemGroup Condition="'$(Configuration)'=='BIE6_Mono' or '$(Configuration)'=='BIE5_Mono' or '$(Configuration)'=='ML_Mono' or '$(Configuration)'=='STANDALONE_Mono'">
+	<ItemGroup Condition="'$(Configuration)'=='BIE6_Mono' or '$(Configuration)'=='BIE5_Mono' or '$(Configuration)'=='ML_Mono' or '$(Configuration)'=='STANDALONE_Mono' or '$(Configuration)'=='STANDALONE_Mono_Unity6'">
 		<PackageReference Include="UniverseLib.Mono" Version="1.5.1" />
 	</ItemGroup>
 
@@ -107,7 +115,7 @@
 		</Reference>
 	</ItemGroup>
 	<!-- net35 / net472 -->
-	<ItemGroup Condition="'$(TargetFramework)'=='net35' or '$(TargetFramework)'=='net472'">
+	<ItemGroup Condition="'$(TargetFramework)'=='net35' or '$(TargetFramework)'=='net472' or '$(Configuration)'=='STANDALONE_Mono_Unity6'">
 		<Reference Include="mcs">
 			<HintPath>..\lib\net35\mcs.dll</HintPath>
 			<Private>True</Private>
@@ -154,6 +162,11 @@
 		</Reference>
 		<Reference Include="UnityEngine.UI">
 			<HintPath>..\lib\net35\UnityEngine.UI.dll</HintPath>
+			<Private>False</Private>
+		</Reference>
+	</ItemGroup>
+	<ItemGroup Condition="'$(Configuration)'=='STANDALONE_Mono_Unity6'">
+		<Reference Include="..\lib\Unity6\UnityEngine*.dll">
 			<Private>False</Private>
 		</Reference>
 	</ItemGroup>

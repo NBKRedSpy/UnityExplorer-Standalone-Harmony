@@ -118,7 +118,11 @@ namespace UnityExplorer.Inspectors
         }
 
         private readonly List<Component> componentEntries = new();
+#if UNITY_6000_6
+        private readonly HashSet<EntityId> compInstanceIDs = new();
+#else
         private readonly HashSet<int> compInstanceIDs = new();
+#endif
         private readonly List<Behaviour> behaviourEntries = new();
         private readonly List<bool> behaviourEnabledStates = new();
 
@@ -150,7 +154,11 @@ namespace UnityExplorer.Inspectors
                 if (!comp)
                     continue;
                 count++;
+#if UNITY_6000_6
+                if (!compInstanceIDs.Contains(comp.GetEntityId()))
+#else
                 if (!compInstanceIDs.Contains(comp.GetInstanceID()))
+#endif
                 {
                     needRefresh = true;
                     break;
@@ -189,7 +197,11 @@ namespace UnityExplorer.Inspectors
                 if (!comp) 
                     continue;
                 componentEntries.Add(comp);
+#if UNITY_6000_6
+                compInstanceIDs.Add(comp.GetEntityId());
+#else
                 compInstanceIDs.Add(comp.GetInstanceID());
+#endif
             }
 
             behaviourEntries.Clear();

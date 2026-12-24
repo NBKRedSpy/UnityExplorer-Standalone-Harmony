@@ -242,7 +242,11 @@ namespace UnityExplorer.UI.Panels
                 if (!input.Component.isFocused)
                     return;
 
+#if UNITY_6000_6
+                TextGenerator textGen = UnityExplorer.Runtime.Unity6Compatibility.GetInputTextGenerator(input.Component);
+#else
                 TextGenerator textGen = input.Component.cachedInputTextGenerator;
+#endif
                 int caretIdx = Math.Max(0, Math.Min(textGen.characterCount - 1, input.Component.caretPosition));
 
                 // normalize the caret horizontal position

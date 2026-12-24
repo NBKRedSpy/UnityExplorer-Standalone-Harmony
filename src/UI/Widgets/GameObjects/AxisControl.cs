@@ -41,7 +41,11 @@ namespace UnityExplorer.UI.Widgets
 
             GameObject sliderObj = UIFactory.CreateSlider(parent, $"Slider_{title}", out Slider slider);
             UIFactory.SetLayoutElement(sliderObj, minHeight: 25, minWidth: 75, flexibleWidth: 0);
+#if UNITY_6000_6
+            slider.fillRect.GetComponent<Image>().color = Color.clear;
+#else
             slider.m_FillImage.color = Color.clear;
+#endif
 
             slider.minValue = -0.1f;
             slider.maxValue = 0.1f;

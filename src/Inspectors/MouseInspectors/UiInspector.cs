@@ -54,7 +54,11 @@ namespace UnityExplorer.Inspectors.MouseInspectors
 
             foreach (GraphicRaycaster gr in graphicRaycasters)
             {
+#if UNITY_6000_6
+                if (!gr || !gr.GetComponent<Canvas>())
+#else
                 if (!gr || !gr.canvas)
+#endif
                     continue;
 
                 List<RaycastResult> list = new();

@@ -1,4 +1,5 @@
 ﻿using UnityExplorer.UI.Panels;
+using UnityEngine.SceneManagement;
 using UniverseLib.UI;
 using UniverseLib.UI.Models;
 
@@ -12,7 +13,7 @@ namespace UnityExplorer.UI.Widgets
         string lastGoName;
         string lastPath;
         bool lastParentState;
-        int lastSceneHandle;
+        Scene lastScene;
         string lastTag;
         int lastLayer;
         int lastFlags;
@@ -43,7 +44,11 @@ namespace UnityExplorer.UI.Widgets
         {
             if (firstUpdate)
             {
+#if UNITY_6000_6
+                InstanceIDInput.Text = Target.GetEntityId().ToString();
+#else
                 InstanceIDInput.Text = Target.GetInstanceID().ToString();
+#endif
             }
 
             if (force || (!NameInput.Component.isFocused && Target.name != lastGoName))
@@ -81,18 +86,26 @@ namespace UnityExplorer.UI.Widgets
 
             if (force || Target.activeSelf != ActiveSelfToggle.isOn)
             {
+#if UNITY_6000_6
+                ActiveSelfToggle.SetIsOnWithoutNotify(Target.activeSelf);
+#else
                 ActiveSelfToggle.Set(Target.activeSelf, false);
+#endif
                 ActiveSelfText.color = ActiveSelfToggle.isOn ? Color.green : Color.red;
             }
 
             if (force || Target.isStatic != IsStaticToggle.isOn)
             {
+#if UNITY_6000_6
+                IsStaticToggle.SetIsOnWithoutNotify(Target.isStatic);
+#else
                 IsStaticToggle.Set(Target.isStatic, false);
+#endif
             }
 
-            if (force || Target.scene.handle != lastSceneHandle)
+            if (force || Target.scene != lastScene)
             {
-                lastSceneHandle = Target.scene.handle;
+                lastScene = Target.scene;
                 SceneButton.ButtonText.text = Target.scene.IsValid() ? Target.scene.name : "None (Asset/Resource)";
             }
 
